@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useActionState } from "react";
 import { soumettreDon } from "@/app/actions/donations";
 import Icon from "@/components/ui/Icon";
+import { BoutonEnvoi } from "@/components/BoutonEnvoi";
 
 export default function DonPage() {
   const [nature, setNature] = useState("");
@@ -226,14 +227,14 @@ export default function DonPage() {
             </div>
           )}
 
-          <button
+          <BoutonEnvoi
           disabled={isPending}
             type="submit"
             className="cursor-pointer disabled:bg-gray-500 disabled:cursor-not-allowed w-full inline-flex items-center justify-center gap-2 h-12 px-5 rounded-md bg-ong-bleu text-white text-[15px] font-medium hover:bg-ong-bleu-fonce transition-colors"
           >
             <Icon name="paper-plane" />
             {isPending ? "Envoi en cours..." : "Soumettre ma demande"}
-          </button>
+          </BoutonEnvoi>
         </form>
       </div>
     </section>

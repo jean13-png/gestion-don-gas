@@ -4,6 +4,7 @@ import { useActionState, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Swal from "sweetalert2";
 import { creerDonAdmin } from "@/app/actions/admin";
+import { BoutonEnvoi } from "@/components/BoutonEnvoi";
 
 const initialState = { error: "", success: false };
 
@@ -238,7 +239,7 @@ export default function CreateDonationForm() {
 
       <div className="flex flex-wrap justify-end gap-3">
         <button type="button" onClick={() => router.push("/admin/dons")} className="h-11 rounded-md border border-ong-bordure px-5 text-[14px] text-ong-texte">Annuler</button>
-        <button type="submit" disabled={pending} className="h-11 rounded-md bg-ong-bleu px-5 text-[14px] font-medium text-white hover:bg-ong-bleu-fonce disabled:opacity-60">{pending ? "Création du don..." : "Créer le don et générer l'attestation"}</button>
+        <BoutonEnvoi type="submit" disabled={pending} className="h-11 rounded-md bg-ong-bleu px-5 text-[14px] font-medium text-white hover:bg-ong-bleu-fonce disabled:opacity-60">{pending ? "Création du don..." : "Créer le don et générer l'attestation"}</BoutonEnvoi>
       </div>
     </form>
   );

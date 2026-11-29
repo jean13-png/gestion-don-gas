@@ -2,6 +2,7 @@
 import { ProgrammerDonnateur } from "@/app/actions/donations";
 import { useActionState } from "react";
 import Swal from "sweetalert2";
+import { BoutonEnvoi } from "@/components/BoutonEnvoi";
 
 export default function ProgrammerDonateurPage({ donId, initialDate = "", mode = "new" }) {
   const [state, formAction, isPending] = useActionState(ProgrammerDonnateur, null);
@@ -86,13 +87,13 @@ export default function ProgrammerDonateurPage({ donId, initialDate = "", mode =
             min={new Date(Date.now() + 86400000).toISOString().split("T")[0]}
             className="w-full h-11 px-3 rounded-md border border-ong-bordure bg-white text-[15px] focus:outline-none focus:ring-2 focus:ring-ong-vert focus:border-ong-vert"
           />
-          <button
+          <BoutonEnvoi
             type="submit"
             disabled={isPending}
             className="inline-flex disabled:bg-slate-500 items-center cursor-pointer gap-2 px-4 py-2.5 rounded-md bg-ong-bleu text-white text-[13px] font-medium hover:bg-ong-bleu-fonce transition-colors"
           >
             {isPending ? (mode === "edit" ? "Modification..." : "Programmation...") : (mode === "edit" ? "Modifier" : "Programmer")}
-          </button>
+          </BoutonEnvoi>
         </div>
         {state?.error && <p className="mt-3 text-red-600">{state.error}</p>}
         {state?.success && <p className="mt-3 text-green-600">{state.success}</p>}

@@ -1,5 +1,6 @@
 import prisma from "@/lib/prisma";
 import { posterMessageDonateur } from "@/app/actions/donations";
+import { BoutonEnvoi } from "@/components/BoutonEnvoi";
 
 export const dynamic = "force-dynamic";
 
@@ -55,12 +56,12 @@ export default async function SuiviPage({ searchParams }) {
               className="flex-1 h-12 px-4 rounded-md border border-ong-bordure bg-white text-[15px] focus:outline-none focus:ring-2 focus:ring-ong-bleu focus:border-ong-bleu"
               required
             />
-            <button
+            <BoutonEnvoi
               type="submit"
               className="h-12 px-6 rounded-md bg-ong-bleu text-white text-[14px] font-semibold hover:bg-ong-bleu-fonce transition-colors"
             >
               Suivre ma demande
-            </button>
+            </BoutonEnvoi>
           </div>
         </form>
 
@@ -219,9 +220,9 @@ export default async function SuiviPage({ searchParams }) {
                   placeholder="Renseignez une information complémentaire ou une question..."
                   className="w-full rounded-md border border-ong-bordure bg-white px-3 py-2.5 text-[14px] text-ong-texte focus:outline-none focus:ring-2 focus:ring-ong-bleu focus:border-ong-bleu"
                 />
-                <button type="submit" className="inline-flex h-11 items-center justify-center rounded-md bg-ong-bleu px-5 text-[14px] font-medium text-white hover:bg-ong-bleu-fonce transition-colors">
+                <BoutonEnvoi type="submit" className="inline-flex h-11 items-center justify-center rounded-md bg-ong-bleu px-5 text-[14px] font-medium text-white hover:bg-ong-bleu-fonce transition-colors">
                   Envoyer
-                </button>
+                </BoutonEnvoi>
               </form>
             </div>
 

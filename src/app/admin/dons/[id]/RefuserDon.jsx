@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Swal from "sweetalert2";
+import { BoutonEnvoi } from "@/components/BoutonEnvoi";
 
 export default function RefuserDon({ formAction }) {
   const [pending, setPending] = useState(false);
@@ -67,13 +68,13 @@ export default function RefuserDon({ formAction }) {
         placeholder="Expliquez brièvement pourquoi ce don est refusé..."
         className="mt-2 w-full rounded-md border border-red-200 bg-white px-3 py-2.5 text-[14px] text-ong-texte focus:outline-none focus:ring-2 focus:ring-red-300"
       />
-      <button
+      <BoutonEnvoi
         type="submit"
         disabled={pending}
         className="mt-3 h-10 rounded-md bg-red-600 px-4 text-[13px] font-medium text-white transition-colors hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {pending ? "Refus en cours..." : "Refuser le don"}
-      </button>
+      </BoutonEnvoi>
     </form>
   );
 }

@@ -15,6 +15,7 @@ import sharp from "sharp";
 import fs from "fs/promises";
 import os from "os";
 import path from "path";
+import { unefoisSeulement, echecMetier } from "@/lib/securite";
 
 const PHOTOS_MAX = 10;
 const PHOTO_TAILLE_MAX = 5 * 1024 * 1024;
@@ -92,7 +93,11 @@ function escapeHtml(value: string) {
   })[character]);
 }
 
-export async function creerDonAdmin(prevState: unknown, formData: FormData) {
+export async function creerDonAdmin(prevState: unknown, formData: FormData){
+  return unefoisSeulement('creerDonAdmin', formData, () => creerDonAdminCorps(prevState, formData), echecMetier);
+}
+
+async function creerDonAdminCorps(prevState: unknown, formData: FormData){
   const admin = await requirePermission("dons.creer");
   const values = {
     nom: formData.get("nom")?.toString().trim() || "",
@@ -289,7 +294,11 @@ export async function creerDonAdmin(prevState: unknown, formData: FormData) {
  * Envoie l'attestation (fiche de reception) d'un don par mail au donateur.
  * Le PDF est lu depuis le stockage local (/uploads/fiches/...).
  */
-export async function envoyerAttestationDonateur(formData: FormData) {
+export async function envoyerAttestationDonateur(formData: FormData){
+  return unefoisSeulement('envoyerAttestationDonateur', formData, () => envoyerAttestationDonateurCorps(formData), echecMetier);
+}
+
+async function envoyerAttestationDonateurCorps(formData: FormData){
   const admin = await requirePermission("dons.attestations");
 
   const donId = formData.get("donId")?.toString().trim();
@@ -500,7 +509,11 @@ export async function markDonFicheGenerated(donId: string, ficheUrl: string) {
   return updated;
 }
 
-export async function repondreMessageAdmin(formData: FormData) {
+export async function repondreMessageAdmin(formData: FormData){
+  return unefoisSeulement('repondreMessageAdmin', formData, () => repondreMessageAdminCorps(formData), echecMetier);
+}
+
+async function repondreMessageAdminCorps(formData: FormData){
   const admin = await requirePermission("dons.modifier");
 
   const donId = formData.get("donId")?.toString().trim();
@@ -544,7 +557,11 @@ export async function repondreMessageAdmin(formData: FormData) {
   return { success: "Réponse envoyée au donateur." };
 }
 
-export async function mettreAJourDonDetails(donId: string, formData: FormData) {
+export async function mettreAJourDonDetails(donId: string, formData: FormData){
+  return unefoisSeulement('mettreAJourDonDetails', formData, () => mettreAJourDonDetailsCorps(donId, formData), echecMetier);
+}
+
+async function mettreAJourDonDetailsCorps(donId: string, formData: FormData){
   await requirePermission("dons.modifier");
 
   const parsed = adminDonDetailsSchema.safeParse({

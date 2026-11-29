@@ -4,8 +4,13 @@ import sharp from "sharp";
 import prisma from "@/lib/prisma";
 import { requirePermission } from "@/lib/auth";
 import { removeFile, saveFile } from "@/lib/storage";
+import { unefoisSeulement, echecMetier } from "@/lib/securite";
 
-export async function uploadPhoto(formData: FormData) {
+export async function uploadPhoto(formData: FormData){
+  return unefoisSeulement('uploadPhoto', formData, () => uploadPhotoCorps(formData), echecMetier);
+}
+
+async function uploadPhotoCorps(formData: FormData){
   await requirePermission("dons.modifier");
 
   const file = formData.get("photo") as File | null;

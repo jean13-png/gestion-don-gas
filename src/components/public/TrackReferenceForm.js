@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Icon from "@/components/ui/Icon";
+import { BoutonEnvoi } from "@/components/BoutonEnvoi";
 
 export default function TrackReferenceForm() {
   const router = useRouter();
@@ -53,13 +54,13 @@ export default function TrackReferenceForm() {
         ) : null}
       </div>
 
-      <button
+      <BoutonEnvoi
         type="submit"
         className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-md bg-[var(--color-ong-bleu)] cursor-pointer text-white text-[14px] font-medium hover:brightness-95 transition"
       >
         <Icon name="magnifying-glass" />
         Consulter le statut
-      </button>
+      </BoutonEnvoi>
     </form>
   );
 }

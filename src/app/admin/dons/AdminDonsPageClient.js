@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { getAdminDons } from "@/app/actions/admin";
 import { DON_STATUS_LABELS } from "@/lib/don-status";
+import { BoutonEnvoi } from "@/components/BoutonEnvoi";
 
 const State = {
   data: null,
@@ -204,9 +205,9 @@ export default function AdminDonsPageClient({ initialData, permissions = [] }) {
           </div>
         </div>
         <div className="mt-3 flex justify-end">
-          <button type="submit" className="h-10 px-5 rounded-md bg-ong-bleu text-white text-[13px] font-medium hover:bg-ong-bleu-fonce transition-colors">
+          <BoutonEnvoi type="submit" className="h-10 px-5 rounded-md bg-ong-bleu text-white text-[13px] font-medium hover:bg-ong-bleu-fonce transition-colors">
             Filtrer
-          </button>
+          </BoutonEnvoi>
         </div>
       </form>
       {displayedError && (

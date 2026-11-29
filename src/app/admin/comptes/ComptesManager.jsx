@@ -10,6 +10,7 @@ import {
   modifierCompteAdmin,
   reinitialiserMotDePasseCompte,
 } from "@/app/actions/comptes";
+import { BoutonEnvoi } from "@/components/BoutonEnvoi";
 
 const initialState = { error: "", success: false, message: "" };
 
@@ -202,13 +203,13 @@ export default function ComptesManager({ comptes, monId, catalogue }) {
             <GrillePermissions catalogue={catalogue} />
           </div>
           <div className="flex justify-end">
-            <button
+            <BoutonEnvoi
               type="submit"
               disabled={enCreation}
               className="h-11 px-6 rounded-md bg-ong-bleu text-white text-[14px] font-medium cursor-pointer hover:bg-ong-bleu-fonce transition-colors disabled:opacity-60"
             >
               {enCreation ? "Création..." : "Créer le compte"}
-            </button>
+            </BoutonEnvoi>
           </div>
         </form>
       </section>
@@ -285,7 +286,7 @@ export default function ComptesManager({ comptes, monId, catalogue }) {
                   }}
                 >
                   <input type="hidden" name="id" value={compte.id} />
-                  <button
+                  <BoutonEnvoi
                     type="submit"
                     disabled={estMoi}
                     title={
@@ -302,7 +303,7 @@ export default function ComptesManager({ comptes, monId, catalogue }) {
                     }`}
                   >
                     {compte.actif ? "Désactiver" : "Réactiver"}
-                  </button>
+                  </BoutonEnvoi>
                 </form>
               </div>
 
@@ -336,12 +337,12 @@ export default function ComptesManager({ comptes, monId, catalogue }) {
                   </div>
                   <GrillePermissions catalogue={catalogue} values={compte.permissions} />
                   <div className="flex justify-end">
-                    <button
+                    <BoutonEnvoi
                       type="submit"
                       className="h-10 px-5 rounded-md border border-ong-bleu text-ong-bleu text-[14px] font-medium cursor-pointer hover:bg-ong-fond"
                     >
                       Enregistrer les modifications
-                    </button>
+                    </BoutonEnvoi>
                   </div>
                 </form>
               </details>
@@ -372,12 +373,12 @@ export default function ComptesManager({ comptes, monId, catalogue }) {
                       className="w-full h-11 px-3 rounded-md border border-ong-bordure bg-white text-[15px] focus:outline-none focus:ring-2 focus:ring-ong-bleu focus:border-ong-bleu"
                     />
                   </div>
-                  <button
+                  <BoutonEnvoi
                     type="submit"
                     className="h-11 px-5 rounded-md border border-ong-bordure text-ong-texte text-[14px] font-medium cursor-pointer hover:bg-ong-fond"
                   >
                     Réinitialiser
-                  </button>
+                  </BoutonEnvoi>
                 </form>
               </details>
             </article>

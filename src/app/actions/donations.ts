@@ -12,6 +12,7 @@ import { donationSchema } from "@/lib/validation";
 import { type NatureDon, type ObjectifDon } from "@/lib/pdf";
 import { genererRecuDonPdf } from "@/lib/recap-don-pdf";
 import { buildDonLocalisation } from "@/lib/location";
+import { unefoisSeulement, echecMetier } from "@/lib/securite";
 
 const NATURE_MAP: Record<string, NatureDon> = {
   MATERIEL_INFORMATIQUE: "MATERIEL",
@@ -52,7 +53,11 @@ async function checkDonationRateLimit() {
   return checkRateLimit(`donation:${ip}`, RATE_LIMIT_WINDOW, RATE_LIMIT_MAX);
 }
 
-export async function soumettreDon(prevState, formData) {
+export async function soumettreDon(prevState, formData){
+  return unefoisSeulement('soumettreDon', formData, () => soumettreDonCorps(prevState, formData), echecMetier);
+}
+
+async function soumettreDonCorps(prevState, formData){
   // 1. Rate Limit
   let allowed;
   try {
@@ -176,7 +181,11 @@ export async function soumettreDon(prevState, formData) {
   }
 }
 
-export async function posterMessageDonateur(prevState, formData) {
+export async function posterMessageDonateur(prevState, formData){
+  return unefoisSeulement('posterMessageDonateur', formData, () => posterMessageDonateurCorps(prevState, formData), echecMetier);
+}
+
+async function posterMessageDonateurCorps(prevState, formData){
   try {
     const reference = formData.get("reference")?.toString().trim();
     const message = formData.get("message")?.toString().trim();
@@ -220,7 +229,11 @@ export async function posterMessageDonateur(prevState, formData) {
   }
 }
 // Fonction pour supprimer un don
-export async function supprimerDon(prevState, formData) {
+export async function supprimerDon(prevState, formData){
+  return unefoisSeulement('supprimerDon', formData, () => supprimerDonCorps(prevState, formData), echecMetier);
+}
+
+async function supprimerDonCorps(prevState, formData){
   const session = await auth();
 
   if (!session?.user?.id) {
@@ -262,7 +275,11 @@ export async function supprimerDon(prevState, formData) {
 }
 
 // Fonction pour programmer un donateur
-export async function ProgrammerDonnateur(prevState, formData) {
+export async function ProgrammerDonnateur(prevState, formData){
+  return unefoisSeulement('ProgrammerDonnateur', formData, () => ProgrammerDonnateurCorps(prevState, formData), echecMetier);
+}
+
+async function ProgrammerDonnateurCorps(prevState, formData){
   const session = await auth();
 
   if (!session?.user?.id) {

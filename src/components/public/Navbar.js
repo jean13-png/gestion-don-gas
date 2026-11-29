@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Icon from "@/components/ui/Icon";
+import { BoutonEnvoi } from "@/components/BoutonEnvoi";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -71,13 +72,13 @@ export default function Navbar() {
                 aria-label="Rechercher sur le site"
                 className="w-full min-h-[45px] px-3.5 border border-[var(--color-ong-bordure)] outline-none text-[var(--color-ong-texte)] bg-white transition-all duration-200 focus:border-[var(--color-ong-bleu)] focus:ring-2 focus:ring-[var(--color-ong-bleu)]/20"
               />
-              <button
+              <BoutonEnvoi
                 type="submit"
                 aria-label="Lancer la recherche"
                 className="w-[52px] border-0 text-white bg-[var(--color-ong-bleu)] cursor-pointer transition-all duration-200 hover:bg-[var(--color-ong-bleu-fonce)] hover:shadow-md"
               >
                 <Icon name="magnifying-glass" />
-              </button>
+              </BoutonEnvoi>
             </form>
 
             <Link
@@ -98,13 +99,13 @@ export default function Navbar() {
                 aria-label="Rechercher sur le site"
                 className="w-full min-h-[45px] px-3.5 border border-[var(--color-ong-bordure)] outline-none text-[var(--color-ong-texte)] bg-white transition-all duration-200 focus:border-[var(--color-ong-bleu)] focus:ring-2 focus:ring-[var(--color-ong-bleu)]/20"
               />
-              <button
+              <BoutonEnvoi
                 type="submit"
                 aria-label="Lancer la recherche"
                 className="w-[52px] border-0 text-white bg-[var(--color-ong-bleu)] cursor-pointer transition-all duration-200 hover:bg-[var(--color-ong-bleu-fonce)] hover:shadow-md"
               >
                 <Icon name="magnifying-glass" />
-              </button>
+              </BoutonEnvoi>
             </form>
           </div>
         </header>

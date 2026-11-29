@@ -25,6 +25,7 @@ import EnvoyerAttestationButton from "./EnvoyerAttestationButton";
 import { DON_STATUS_LABELS, DON_STATUS_STYLES } from "@/lib/don-status";
 import ProgrammerDonateurPage from "./PorgrammerDonnateur";
 import RefuserDon from "./RefuserDon";
+import { BoutonEnvoi } from "@/components/BoutonEnvoi";
 
 const NATURE_MAP = {
   MATERIEL_INFORMATIQUE: "MATERIEL",
@@ -551,9 +552,9 @@ export default async function AdminDonDetailPage({ params }) {
             placeholder="Écrivez la réponse à envoyer au donateur..."
             className="w-full rounded-md border border-ong-bordure bg-white px-3 py-2.5 text-[14px] text-ong-texte focus:outline-none focus:ring-2 focus:ring-ong-bleu focus:border-ong-bleu"
           />
-          <button type="submit" className="inline-flex h-11 items-center justify-center rounded-md bg-ong-bleu px-5 text-[14px] font-medium text-white hover:bg-ong-bleu-fonce transition-colors">
+          <BoutonEnvoi type="submit" className="inline-flex h-11 items-center justify-center rounded-md bg-ong-bleu px-5 text-[14px] font-medium text-white hover:bg-ong-bleu-fonce transition-colors">
             Envoyer la réponse
-          </button>
+          </BoutonEnvoi>
         </form>
         ) : (
           <p className="mt-5 rounded-md border border-ong-bordure bg-ong-fond px-4 py-3 text-[13px] text-ong-muted">
@@ -702,12 +703,12 @@ export default async function AdminDonDetailPage({ params }) {
             />
           </div>
           <div className="flex justify-end">
-            <button
+            <BoutonEnvoi
               type="submit"
               className="h-10 px-5 rounded-md border border-ong-bleu text-ong-bleu text-[14px] font-medium cursor-pointer hover:bg-ong-fond"
             >
               Enregistrer les détails
-            </button>
+            </BoutonEnvoi>
           </div>
         </form>
         ) : (
@@ -753,7 +754,7 @@ export default async function AdminDonDetailPage({ params }) {
                         : "VALIDE"
               }
             />
-            <button
+            <BoutonEnvoi
               disabled={["VALIDE", "FICHE_GENEREE", "PROGRAMMEE"].includes(don.statut)}
               type="submit"
               className="disabled:cursor-not-allowed h-11 uppercase px-5 rounded-md bg-ong-vert text-white cursor-pointer text-[14px] font-medium hover:brightness-95"
@@ -769,7 +770,7 @@ export default async function AdminDonDetailPage({ params }) {
                       : don.statut === "EN_VERIFICATION"
                         ? "Marquer inspecté"
                         : "Valider le don"}
-            </button>
+            </BoutonEnvoi>
             {peutGererAttestations && (
               <GenererFicheButton don={don} formAction={handleGeneratePDF} />
             )}

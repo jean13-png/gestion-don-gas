@@ -3,6 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { signIn } from "next-auth/react";
 import { useState, useEffect, Suspense } from "react";
+import { BoutonEnvoi } from "@/components/BoutonEnvoi";
 
 function LoginForm() {
   const searchParams = useSearchParams();
@@ -106,12 +107,12 @@ function LoginForm() {
                 </div>
               )}
 
-              <button
+              <BoutonEnvoi
                 type="submit"
                 className="cursor-pointer w-full h-12 px-6 rounded-md bg-[var(--color-ong-bleu)] text-white text-[14px] font-semibold hover:bg-[var(--color-ong-bleu-fonce)] transition-colors mt-2"
               >
                 Se connecter
-              </button>
+              </BoutonEnvoi>
             </form>
 
             <p className="mt-6 text-center text-[13px] text-[var(--color-ong-muted)]">

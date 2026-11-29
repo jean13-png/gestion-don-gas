@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import Swal from "sweetalert2";
+import { BoutonEnvoi } from "@/components/BoutonEnvoi";
 
 const MAX_VISIBLE_ACTIONS = 6;
 
@@ -137,7 +138,7 @@ export default function ActionManager({ initialActions }) {
         </div>
         <textarea name="description" rows={4} placeholder="Description de l'action (optionnel)" className="w-full rounded-md border border-ong-bordure bg-white px-3 py-2.5 text-[14px]" />
         <input name="image" type="file" accept="image/jpeg,image/png,image/webp" required className="h-11 w-full rounded-md border border-ong-bordure bg-white px-3 text-[14px]" />
-        <button type="submit" disabled={saving} className="button disabled:opacity-60">{saving ? "Enregistrement..." : "Ajouter l'action"}</button>
+        <BoutonEnvoi type="submit" disabled={saving} className="button disabled:opacity-60">{saving ? "Enregistrement..." : "Ajouter l'action"}</BoutonEnvoi>
         {message && <p role="status" className="text-ong-vert">{message}</p>}
         {error && <p role="alert" className="text-red-700">{error}</p>}
       </form>

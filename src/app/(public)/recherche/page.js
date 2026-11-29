@@ -1,5 +1,6 @@
 import prisma from "@/lib/prisma";
 import Link from "next/link";
+import { BoutonEnvoi } from "@/components/BoutonEnvoi";
 
 const PAGES = [
   { title: "Accueil", href: "/", keywords: ["accueil", "home", "ong", "association", "don"] },
@@ -59,12 +60,12 @@ export default async function RecherchePage({ searchParams }) {
             className="flex-1 h-12 rounded-md border border-ong-bordure bg-white px-4 text-[15px] focus:outline-none focus:ring-2 focus:ring-ong-bleu focus:border-ong-bleu"
             aria-label="Rechercher sur le site"
           />
-          <button
+          <BoutonEnvoi
             type="submit"
             className="h-12 rounded-md bg-ong-bleu px-6 text-[14px] font-semibold text-white hover:bg-ong-bleu-fonce transition-colors"
           >
             Rechercher
-          </button>
+          </BoutonEnvoi>
         </form>
 
         {!q ? (

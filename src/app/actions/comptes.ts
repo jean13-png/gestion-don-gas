@@ -5,6 +5,7 @@ import { CLES_PERMISSIONS, aPermission, requirePermission } from "@/lib/auth";
 import { journaliserAction } from "@/lib/mail";
 import bcrypt from "bcrypt";
 import { revalidatePath } from "next/cache";
+import { unefoisSeulement, echecMetier } from "@/lib/securite";
 
 const MOT_DE_PASSE_MIN = 8;
 
@@ -24,7 +25,11 @@ function emailValide(email: string): boolean {
  * Crée un compte administrateur. Réservé aux comptes disposant de
  * l'autorisation « comptes.gerer ».
  */
-export async function creerCompteAdmin(prevState: unknown, formData: FormData) {
+export async function creerCompteAdmin(prevState: unknown, formData: FormData){
+  return unefoisSeulement('creerCompteAdmin', formData, () => creerCompteAdminCorps(prevState, formData), echecMetier);
+}
+
+async function creerCompteAdminCorps(prevState: unknown, formData: FormData){
   const admin = await requirePermission("comptes.gerer");
 
   const nom = formData.get("nom")?.toString().trim() || "";
@@ -69,7 +74,11 @@ export async function creerCompteAdmin(prevState: unknown, formData: FormData) {
  * Règle de sécurité : au moins un compte actif doit toujours garder
  * l'autorisation « comptes.gerer ».
  */
-export async function modifierCompteAdmin(formData: FormData) {
+export async function modifierCompteAdmin(formData: FormData){
+  return unefoisSeulement('modifierCompteAdmin', formData, () => modifierCompteAdminCorps(formData), echecMetier);
+}
+
+async function modifierCompteAdminCorps(formData: FormData){
   const admin = await requirePermission("comptes.gerer");
 
   const id = formData.get("id")?.toString().trim() || "";
@@ -124,7 +133,11 @@ export async function modifierCompteAdmin(formData: FormData) {
 }
 
 /** Réinitialise le mot de passe d'un compte. */
-export async function reinitialiserMotDePasseCompte(formData: FormData) {
+export async function reinitialiserMotDePasseCompte(formData: FormData){
+  return unefoisSeulement('reinitialiserMotDePasseCompte', formData, () => reinitialiserMotDePasseCompteCorps(formData), echecMetier);
+}
+
+async function reinitialiserMotDePasseCompteCorps(formData: FormData){
   const admin = await requirePermission("comptes.gerer");
 
   const id = formData.get("id")?.toString().trim() || "";
@@ -155,7 +168,11 @@ export async function reinitialiserMotDePasseCompte(formData: FormData) {
 }
 
 /** Active ou désactive un compte. Un compte désactivé ne peut plus se connecter. */
-export async function basculerCompteAdmin(formData: FormData) {
+export async function basculerCompteAdmin(formData: FormData){
+  return unefoisSeulement('basculerCompteAdmin', formData, () => basculerCompteAdminCorps(formData), echecMetier);
+}
+
+async function basculerCompteAdminCorps(formData: FormData){
   const admin = await requirePermission("comptes.gerer");
 
   const id = formData.get("id")?.toString().trim() || "";

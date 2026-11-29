@@ -4,6 +4,7 @@ import Icon from "@/components/ui/Icon";
 import { signOutAction } from "@/app/actions/auth";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { BoutonEnvoi } from "@/components/BoutonEnvoi";
 
 export default function Sidebar({ permissions = [], adminNom = "" }) {
   const pathname = usePathname();
@@ -84,10 +85,10 @@ export default function Sidebar({ permissions = [], adminNom = "" }) {
           Voir le site
         </Link>
         <form action={signOutAction}>
-          <button type="submit" className="cursor-pointer flex items-center gap-3 w-full px-3 py-2 rounded-md text-[14px] font-medium text-red-600 hover:bg-red-50">
+          <BoutonEnvoi type="submit" className="cursor-pointer flex items-center gap-3 w-full px-3 py-2 rounded-md text-[14px] font-medium text-red-600 hover:bg-red-50">
             <Icon name="right-from-bracket" />
             Déconnexion
-          </button>
+          </BoutonEnvoi>
         </form>
       </div>
       </aside>

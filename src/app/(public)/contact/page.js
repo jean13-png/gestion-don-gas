@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Icon from "@/components/ui/Icon";
 import Swal from "sweetalert2";
+import { BoutonEnvoi } from "@/components/BoutonEnvoi";
 
 export default function ContactPage() {
   const [sent, setSent] = useState(false);
@@ -192,13 +193,13 @@ export default function ContactPage() {
                   <textarea id="message" name="message" rows={5} required className="w-full px-3 py-2.5 rounded-md border border-ong-bordure bg-white text-[15px] focus:outline-none focus:ring-2 focus:ring-ong-vert focus:border-ong-vert" />
                 </div>
 
-                <button
+                <BoutonEnvoi
                   type="submit"
                   disabled={envoi}
                   className="w-full h-12 px-6 rounded-md cursor-pointer bg-ong-bleu text-white text-[14px] font-semibold hover:bg-ong-bleu-fonce transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   {envoi ? "Envoi en cours…" : "Envoyer le message"}
-                </button>
+                </BoutonEnvoi>
               </form>
             )}
           </div>
