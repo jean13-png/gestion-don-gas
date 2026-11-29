@@ -1,8 +1,12 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { genererRecuDonPdf } from "@/lib/recap-don-pdf";
+import { limiteRoute } from "@/lib/securite";
 
 export async function GET(request: Request, { params }: { params: Promise<{ reference: string }> }) {
+  if (!limiteRoute(request, "dons-recu", 60)) {
+    return NextResponse.json({ error: "Trop de requêtes. Réessayez dans une minute." }, { status: 429 });
+  }
   try {
     const { reference } = await params;
     const don = await prisma.don.findUnique({

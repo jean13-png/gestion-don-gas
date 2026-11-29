@@ -95,3 +95,13 @@ export function echecMetier(r: unknown): boolean {
   const x = r as { error?: unknown; ok?: unknown; success?: unknown } | null | undefined;
   return !!x?.error || x?.ok === false || x?.success === false;
 }
+
+// ─── Limite de débit par route (route handlers) ───────────────────────────
+// IP fiable : X-Real-IP écrit par nginx, puis dernier élément de X-Forwarded-For.
+export function limiteRoute(request: Request, nom: string, max: number, fenetreMs = 60_000): boolean {
+  const ip =
+    request.headers.get("x-real-ip")?.trim() ||
+    request.headers.get("x-forwarded-for")?.split(",").pop()?.trim() ||
+    "local";
+  return autoriseMemoire(`route:${nom}:${ip}`, max, fenetreMs);
+}
