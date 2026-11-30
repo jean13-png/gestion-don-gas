@@ -1,4 +1,4 @@
-import NextAuth from "next-auth";
+import NextAuth, { CredentialsSignin } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import bcrypt from "bcrypt";
 import prisma from "@/lib/prisma";
@@ -6,6 +6,11 @@ import { checkRateLimit, resetRateLimit } from "@/lib/rate-limit";
 
 const LOGIN_WINDOW_MS = 15 * 60 * 1000;
 const LOGIN_MAX_ATTEMPTS = 5;
+
+/* Erreur renvoyée à la page de connexion quand le compte ou l'IP est bloqué. */
+class VerrouConnexion extends CredentialsSignin {
+  code = "verrou";
+}
 
 /* ---------------------------------------------------------------------------
  * AUTORISATIONS DES COMPTES
@@ -112,7 +117,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         const identityKey = `login-email:${email}`;
 
         if (!(await checkRateLimit(ipKey, LOGIN_WINDOW_MS, LOGIN_MAX_ATTEMPTS)) || !(await checkRateLimit(identityKey, LOGIN_WINDOW_MS, LOGIN_MAX_ATTEMPTS))) {
-          return null;
+          throw new VerrouConnexion();
         }
 
         const admin = await prisma.admin.findUnique({

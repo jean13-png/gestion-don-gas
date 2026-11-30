@@ -15,7 +15,10 @@ function LoginForm() {
   }, []);
 
   const credentialsError = ready && searchParams.get("error") === "CredentialsSignin";
-  const displayError = credentialsError ? "Identifiants invalides." : error;
+  const verrou = ready && searchParams.get("code") === "verrou";
+  const displayError = verrou
+    ? "Trop de tentatives échouées. Réessayez dans 15 minutes."
+    : credentialsError ? "Identifiants invalides." : error;
 
   async function handleSubmit(e) {
     e.preventDefault();
