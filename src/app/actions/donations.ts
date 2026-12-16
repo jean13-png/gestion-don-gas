@@ -6,6 +6,7 @@ import prisma from "@/lib/prisma";
 import { generateReference } from "@/lib/reference";
 import { OWNER_EMAIL, envoyerMail, journaliserAction, templateEmail } from "@/lib/mail";
 import { revalidatePath } from "next/cache";
+import { notifierAssistantDon } from "@/lib/assistant";
 import { auth } from "@/lib/auth";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { donationSchema } from "@/lib/validation";
@@ -140,6 +141,11 @@ async function soumettreDonCorps(prevState, formData){
           donateurId: donateur.id,
         },
       });
+    });
+
+    notifierAssistantDon({
+      reference,
+      nature: nature === "AUTRE" && natureAutre ? natureAutre : String(nature),
     });
 
     const recapPdf = await genererRecuDonPdf({
