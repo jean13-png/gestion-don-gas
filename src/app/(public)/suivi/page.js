@@ -235,7 +235,7 @@ export default async function SuiviPage({ searchParams }) {
                   Votre attestation de don est disponible. Vous pouvez la consulter ou la télécharger.
                 </p>
                 <a
-                  href={don.ficheUrl}
+                  href={`${don.ficheUrl}?ref=${encodeURIComponent(don.reference)}`}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-md bg-ong-bleu text-white text-[14px] font-medium hover:bg-ong-bleu-fonce transition-colors"

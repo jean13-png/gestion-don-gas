@@ -14,6 +14,15 @@ const UPLOAD_ROOT = process.env.UPLOAD_DIR
   : path.join(process.cwd(), "uploads");
 
 /**
+ * Fiches de don (PDF avec nom, téléphone et e-mail du donateur) : HORS du
+ * dossier web, jamais servies en statique. Lues seulement par la route
+ * authentifiée /api/fiches/[nom].
+ */
+export const FICHES_ROOT = process.env.FICHES_DIR
+  ? path.resolve(process.env.FICHES_DIR)
+  : "/var/lib/gas-dons/fiches";
+
+/**
  * Enregistre un fichier dans le stockage local.
  * @param sousDossier sous-dossier de stockage (ex: "dons", "fiches")
  * @param nomFichier nom d'origine (utilisé pour un nom sécurisé lisible)
@@ -25,8 +34,9 @@ export async function saveFile(
   nomFichier: string,
   contenu: Buffer,
 ): Promise<string> {
-  const dossierCible = path.join(UPLOAD_ROOT, sousDossier);
-  await mkdir(dossierCible, { recursive: true });
+  const estFiche = sousDossier === "fiches";
+  const dossierCible = estFiche ? FICHES_ROOT : path.join(UPLOAD_ROOT, sousDossier);
+  await mkdir(dossierCible, { recursive: true, mode: 0o750 });
 
   // Nom sécurisé : base nettoyée + identifiant unique (anti-collision, anti-traversal)
   const base = path.parse(nomFichier).name
@@ -37,8 +47,9 @@ export async function saveFile(
   const extension = path.parse(nomFichier).ext.toLowerCase();
   const nomFinal = `${base || "fichier"}-${randomUUID().slice(0, 8)}${extension}`;
 
-  await writeFile(path.join(dossierCible, nomFinal), contenu);
+  await writeFile(path.join(dossierCible, nomFinal), contenu, { mode: 0o640 });
 
+  if (estFiche) return `/api/fiches/${nomFinal}`;
   return `/uploads/${sousDossier}/${nomFinal}`;
 }
 

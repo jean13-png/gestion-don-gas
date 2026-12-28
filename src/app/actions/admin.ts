@@ -9,7 +9,7 @@ import { donationSchema } from "@/lib/validation";
 import { generateReference } from "@/lib/reference";
 import { genererFicheReceptionDon } from "@/lib/pdf";
 import type { NatureDon } from "@/lib/pdf";
-import { saveFile } from "@/lib/storage";
+import { saveFile, FICHES_ROOT } from "@/lib/storage";
 import { buildDonLocalisation } from "@/lib/location";
 import sharp from "sharp";
 import fs from "fs/promises";
@@ -320,14 +320,14 @@ async function envoyerAttestationDonateurCorps(formData: FormData){
         "Aucune attestation n'a encore été générée pour ce don. Cliquez d'abord sur « Générer la fiche de don ».",
     };
   }
-  if (!don.ficheUrl.startsWith("/uploads/")) {
+  if (!don.ficheUrl.startsWith("/api/fiches/")) {
     return {
       success: false,
       error: "Le fichier de l'attestation est introuvable sur le serveur. Régénérez la fiche.",
     };
   }
 
-  const cheminFiche = path.join(process.cwd(), don.ficheUrl);
+  const cheminFiche = path.join(FICHES_ROOT, path.basename(don.ficheUrl));
   let contenu: Buffer;
   try {
     contenu = await fs.readFile(cheminFiche);
