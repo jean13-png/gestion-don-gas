@@ -27,6 +27,7 @@ export const PERMISSIONS = [
   { cle: "dons.export", label: "Exporter la liste des dons (Excel)" },
   { cle: "contenu.gerer", label: "Gérer les paramètres, les actions et les partenaires" },
   { cle: "comptes.gerer", label: "Créer et gérer les comptes" },
+  { cle: "archives.gerer", label: "Clôturer l'année et gérer les archives" },
 ] as const;
 
 export const CLES_PERMISSIONS: string[] = PERMISSIONS.map((p) => p.cle);

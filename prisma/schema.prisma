@@ -113,6 +113,36 @@ model Parametre {
   valeur String
 }
 
+model ClotureAnnee {
+  id            String          @id @default(cuid())
+  annee         Int
+  version       Int
+  cloturePar    String
+  clotureLe     DateTime        @default(now())
+  nbDons        Int
+  nbRejetes     Int
+  statistiques  Json
+  texteIa       String?
+  modeleIa      String?
+  erreurIa      String?
+  sha256Rapport String
+  fichiers      ArchiveFichier[]
+
+  @@unique([annee, version])
+}
+
+model ArchiveFichier {
+  id        String       @id @default(cuid())
+  cloture   ClotureAnnee @relation(fields: [clotureId], references: [id], onDelete: Cascade)
+  clotureId String
+  type      String
+  nom       String
+  chemin    String
+  taille    Int
+  sha256    String
+  ajouteLe  DateTime     @default(now())
+}
+
 model Historique {
   id           String   @id @default(cuid())
   type         String
