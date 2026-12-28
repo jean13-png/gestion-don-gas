@@ -43,6 +43,11 @@ export interface DonFicheData {
   nature?: NatureDon;
   /** Si nature = AUTRES : détail écrit après « Autres » (remplace les «……»). */
   natureAutresDetail?: string;
+  /**
+   * CONTENU du don (ce que contient le don : « 1 sac, des chaussures »).
+   * Affiché sur la fiche. NE PAS confondre avec l'usage du don (aQuoiServi),
+   * qui est privé à l'ONG et n'est jamais passé à ce générateur.
+   */
   description?: string;
   objectif?: ObjectifDon;
   /** Si objectif = AUTRES : détail écrit après « Autres » (remplace les «…»). */
@@ -462,7 +467,7 @@ function dessiner(doc: Doc, d: DonFicheData): void {
     texte(doc, "Autres……………………………………", 403.9, 517.5, "Berlin", 11.04);
   }
 
-  /* 7. Cadre « DESCRIPTION DU DON : » + « PHOTOS PREUVES : » (2 colonnes)
+  /* 7. Cadre « CONTENU DU DON : » + « PHOTOS PREUVES : » (2 colonnes)
    * (évolution validée par l'ONG : la zone description du modèle est divisée —
    *  gauche : description du don ; droite : photos preuves de la validation) */
   const CADRE = { x: 57, y: 556, w: 481, h: 121 };
@@ -474,7 +479,7 @@ function dessiner(doc: Doc, d: DonFicheData): void {
   // Bold, clone métrique de Times Bold) car le subset du modèle ne contient pas
   // tous les glyphes (ex. « H » de PHOTOS est absent du subset).
   doc.font(F.DynBold).fontSize(13.92);
-  const titreDesc = "DESCRIPTION DU DON :";
+  const titreDesc = "CONTENU DU DON :";
   const xTitreDesc = centreGauche - doc.widthOfString(titreDesc) / 2;
   texte(doc, titreDesc, xTitreDesc, 535.9, "DynBold", 13.92);
   trait(doc, xTitreDesc + 0.1, 550.5, xTitreDesc + doc.widthOfString(titreDesc), 550.5, C.noir, 1);

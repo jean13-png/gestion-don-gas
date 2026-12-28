@@ -234,7 +234,7 @@ function DonMerciContent() {
                     </span>
                   </div>
                   <div className="text-[14px]">
-                    <span className="text-ong-muted">Description</span>
+                    <span className="text-ong-muted">Contenu du don</span>
                     <p className="mt-1 text-ong-texte">{don.description}</p>
                   </div>
                   <div className="text-[14px]">

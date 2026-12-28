@@ -120,7 +120,7 @@ export default async function SuiviPage({ searchParams }) {
                   <p className="text-ong-texte font-medium mt-0.5">{don.localisation}</p>
                 </div>
                 <div className="sm:col-span-2">
-                  <span className="text-ong-muted">Description</span>
+                  <span className="text-ong-muted">Contenu du don</span>
                   <p className="text-ong-texte mt-0.5">{don.description}</p>
                 </div>
                 <div>

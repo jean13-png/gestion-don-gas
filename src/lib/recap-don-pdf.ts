@@ -87,7 +87,7 @@ export function genererRecuDonPdf(data: DonRecapPdfData): Promise<Buffer> {
         .fillColor("#2B3A55")
         .font("Helvetica-Bold")
         .fontSize(10)
-        .text("Description :", 50, y);
+        .text("Contenu du don :", 50, y);
 
       doc
         .fillColor("#1F2937")

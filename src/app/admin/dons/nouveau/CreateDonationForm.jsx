@@ -178,7 +178,14 @@ export default function CreateDonationForm() {
           <label className="text-[13px]">Ville<input name="ville" required maxLength={120} className={inputClass} /></label>
           <label className="text-[13px] sm:col-span-2">Quartier / village<input name="quartierVillage" required maxLength={180} className={inputClass} /></label>
           <label className="text-[13px] sm:col-span-2">Détail / lieu de dépôt ou d'enlèvement<input name="localisation" maxLength={240} className={inputClass} /></label>
-          <label className="text-[13px] sm:col-span-2">Description<textarea name="description" required minLength={10} maxLength={5000} rows={5} className="mt-1 w-full rounded-md border border-ong-bordure px-3 py-2.5 text-[14px] focus:outline-none focus:ring-2 focus:ring-ong-bleu" /></label>
+          <label className="text-[13px] sm:col-span-2">Contenu du don
+            <span className="block text-[12px] text-ong-muted">Ce que contient le don, par exemple : 1 sac, des chaussures, 2 cartons de livres. Ce texte figure sur la fiche de don.</span>
+            <textarea name="description" required minLength={10} maxLength={5000} rows={5} className="mt-1 w-full rounded-md border border-ong-bordure px-3 py-2.5 text-[14px] focus:outline-none focus:ring-2 focus:ring-ong-bleu" />
+          </label>
+          <label className="text-[13px] sm:col-span-2">Ce à quoi le don a servi (privé)
+            <span className="block text-[12px] text-ong-muted">Usage du don. Visible uniquement par l&apos;ONG : n&apos;apparaît ni sur la fiche de don ni sur le suivi public.</span>
+            <textarea name="aQuoiServi" rows={3} maxLength={2000} placeholder="Ex : les habits ont été distribués aux enfants orphelins de l'école d'Akpakpa..." className="mt-1 w-full rounded-md border border-ong-bordure px-3 py-2.5 text-[14px] focus:outline-none focus:ring-2 focus:ring-ong-bleu" />
+          </label>
         </div>
       </div>
 
@@ -193,9 +200,6 @@ export default function CreateDonationForm() {
           </label>
           <label className="text-[13px]">Fait à (lieu)<input name="faitA" defaultValue="Abomey-Calavi" maxLength={180} className={inputClass} /></label>
           <label className="text-[13px] sm:col-span-2">Responsable<input name="responsable" defaultValue="HEDJE ZINSOU RAOUL" maxLength={180} className={inputClass} /></label>
-          <label className="text-[13px] sm:col-span-2">Ce à quoi le don a servi
-            <textarea name="aQuoiServi" rows={3} maxLength={2000} placeholder="Ex : les habits ont été distribués aux enfants orphelins de l'école d'Akpakpa..." className="mt-1 w-full rounded-md border border-ong-bordure px-3 py-2.5 text-[14px] focus:outline-none focus:ring-2 focus:ring-ong-bleu" />
-          </label>
         </div>
       </div>
 

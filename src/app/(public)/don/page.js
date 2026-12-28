@@ -188,7 +188,7 @@ export default function DonPage() {
 
               <div>
                 <label htmlFor="description" className="block text-[12px] font-medium text-ong-muted uppercase tracking-wider mb-1.5">
-                  Description
+                  Contenu du don
                 </label>
                 <textarea id="description" name="description" rows={4} required value={description} onChange={(e) => setDescription(e.target.value)} className="w-full px-3 py-2.5 rounded-md border border-ong-bordure bg-white text-[15px] focus:outline-none focus:ring-2 focus:ring-ong-vert focus:border-ong-vert" />
               </div>

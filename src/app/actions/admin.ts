@@ -570,6 +570,7 @@ async function mettreAJourDonDetailsCorps(donId: string, formData: FormData){
     responsable: formData.get("responsable")?.toString().trim() || "HEDJE ZINSOU RAOUL",
     faitA: formData.get("faitA")?.toString().trim() || "",
     dateReception: formData.get("dateReception")?.toString().trim() || new Date().toISOString(),
+    description: formData.get("description")?.toString().trim() || "",
     aQuoiServi: formData.get("aQuoiServi")?.toString().trim() || "",
   });
 
@@ -577,7 +578,7 @@ async function mettreAJourDonDetailsCorps(donId: string, formData: FormData){
     throw new Error("DON_DETAILS_INVALID");
   }
 
-  const { objectif, objectifAutre, responsable, faitA, dateReception, aQuoiServi } = parsed.data;
+  const { objectif, objectifAutre, responsable, faitA, dateReception, description, aQuoiServi } = parsed.data;
 
   const data: Record<string, unknown> = {
     objectif,
@@ -592,6 +593,7 @@ async function mettreAJourDonDetailsCorps(donId: string, formData: FormData){
 
   data.faitA = faitA || null;
   data.dateReception = dateReception;
+  data.description = description;
   data.aQuoiServi = aQuoiServi || null;
 
   const updated = await prisma.don.update({

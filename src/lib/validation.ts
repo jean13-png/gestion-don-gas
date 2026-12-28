@@ -52,5 +52,8 @@ export const adminDonDetailsSchema = z.object({
   responsable: z.string().trim().min(1).max(180),
   faitA: z.string().trim().max(180),
   dateReception: z.coerce.date().refine((date) => !Number.isNaN(date.getTime())),
+  // Contenu du don (ce que contient le don) : publié sur la fiche PDF.
+  description: z.string().trim().min(10).max(5000),
+  // Ce à quoi le don a servi : PRIVÉ, réservé à l'ONG (jamais sur la fiche ni côté public).
   aQuoiServi: z.string().trim().max(2000).optional().or(z.literal("")),
 });

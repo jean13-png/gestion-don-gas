@@ -470,8 +470,12 @@ export default async function AdminDonDetailPage({ params }) {
               <dd className="text-ong-texte font-medium">{don.nature}</dd>
             </div>
             <div>
-              <dt className="text-ong-muted">Description</dt>
-              <dd className="text-ong-texte font-medium">{don.description}</dd>
+              <dt className="text-ong-muted">Contenu du don</dt>
+              <dd className="text-ong-texte font-medium whitespace-pre-line">{don.description}</dd>
+            </div>
+            <div>
+              <dt className="text-ong-muted">Ce à quoi le don a servi <span className="text-[11px]">(privé, ONG uniquement)</span></dt>
+              <dd className="text-ong-texte font-medium whitespace-pre-line">{don.aQuoiServi || "—"}</dd>
             </div>
             <div>
               <dt className="text-ong-muted">Localisation</dt>
@@ -688,10 +692,29 @@ export default async function AdminDonDetailPage({ params }) {
           </div>
           <div>
             <label
+              htmlFor="description"
+              className="block text-[12px] font-medium text-ong-muted uppercase tracking-wider mb-1.5"
+            >
+              Contenu du don (figure sur la fiche de don)
+            </label>
+            <textarea
+              id="description"
+              name="description"
+              rows={4}
+              minLength={10}
+              maxLength={5000}
+              required
+              defaultValue={don.description || ""}
+              placeholder="Ex : 1 sac, des chaussures, 2 cartons de livres..."
+              className="w-full rounded-md border border-ong-bordure bg-white px-3 py-2.5 text-[15px] focus:outline-none focus:ring-2 focus:ring-ong-vert focus:border-ong-vert"
+            />
+          </div>
+          <div>
+            <label
               htmlFor="aQuoiServi"
               className="block text-[12px] font-medium text-ong-muted uppercase tracking-wider mb-1.5"
             >
-              Ce à quoi le don a servi
+              Ce à quoi le don a servi (privé, ONG uniquement)
             </label>
             <textarea
               id="aQuoiServi"
